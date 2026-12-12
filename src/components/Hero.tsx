@@ -1,15 +1,16 @@
 import React from 'react';
-import { 
-  ArrowRight, 
-  Briefcase, 
-  Linkedin, 
+import {
+  ArrowRight,
+  Briefcase,
+  Linkedin,
   Github,
-  Instagram, 
+  Instagram,
   Mail,
   MapPin,
   GraduationCap
 } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface HeroProps {
   onHireMe: () => void;
@@ -17,25 +18,28 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onHireMe, onExplorePortfolio }) => {
+  const { ref: sectionRef, inView } = useScrollReveal({ threshold: 0.05 });
+
   return (
-    <section 
-      id="home" 
+    <section
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      id="home"
       className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
     >
       {/* Minimal background tint */}
-      <div 
+      <div
         className="absolute top-0 left-0 right-0 h-[500px] bg-gradient-to-b from-[#F5F2EB] to-transparent pointer-events-none -z-10"
         aria-hidden="true"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:gap-8 items-center">
-          
+
           {/* Left Column */}
           <div className="flex flex-col items-start text-left">
-            
+
             {/* Location line */}
-            <div className="flex items-center gap-2 text-sm text-[#737373] mb-5">
+            <div className={`flex items-center gap-2 text-sm text-[#737373] mb-5 reveal${inView ? ' is-visible' : ''}`}>
               <MapPin className="w-4 h-4 text-[#FFB800] shrink-0" />
               <span>{PERSONAL_INFO.location}</span>
               <span className="mx-1 text-[#D4D0C8]">·</span>
@@ -46,29 +50,29 @@ export const Hero: React.FC<HeroProps> = ({ onHireMe, onExplorePortfolio }) => {
             </div>
 
             {/* Main Heading */}
-            <h1 
+            <h1
               id="hero-heading"
-              className="font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] text-[#1A1A1A] tracking-tight leading-[1.06] mb-5"
+              className={`font-display font-extrabold text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] text-[#1A1A1A] tracking-tight leading-[1.06] mb-5 reveal delay-100${inView ? ' is-visible' : ''}`}
             >
               Hi, I'm{' '}
               <span className="text-[#FFB800]">{PERSONAL_INFO.name}</span>
             </h1>
 
             {/* Role line */}
-            <p className="text-lg sm:text-xl font-semibold text-[#3A3A3A] mb-5">
+            <p className={`text-lg sm:text-xl font-semibold text-[#3A3A3A] mb-5 reveal delay-200${inView ? ' is-visible' : ''}`}>
               {PERSONAL_INFO.title}
             </p>
 
             {/* Short bio */}
-            <p className="text-base sm:text-lg text-[#525252] leading-relaxed max-w-xl mb-8">
+            <p className={`text-base sm:text-lg text-[#525252] leading-relaxed max-w-xl mb-8 reveal delay-300${inView ? ' is-visible' : ''}`}>
               B.Tech CSE student at UCEK building ML models, data dashboards, and full-stack AI apps.
               Currently interning at DCube AI Solutions. Active in Unstop, IEDC, MuLearn, and IEEE.
             </p>
 
             {/* Edu credential — clean row, no stars */}
-            <div 
+            <div
               id="hero-social-proof-badge"
-              className="flex items-center gap-3 p-3 bg-white border border-[#EBE6DC] rounded-xl shadow-xs mb-8"
+              className={`flex items-center gap-3 p-3 bg-white border border-[#EBE6DC] rounded-xl shadow-xs mb-8 reveal delay-400${inView ? ' is-visible' : ''}`}
             >
               <div className="w-9 h-9 rounded-lg bg-[#FFB800]/15 flex items-center justify-center">
                 <GraduationCap className="w-4.5 h-4.5 text-[#B27B00]" />
@@ -80,7 +84,7 @@ export const Hero: React.FC<HeroProps> = ({ onHireMe, onExplorePortfolio }) => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 mb-8">
+            <div className={`flex flex-wrap items-center gap-3 mb-8 reveal delay-500${inView ? ' is-visible' : ''}`}>
               <button
                 id="hero-portfolio-btn"
                 onClick={onExplorePortfolio}
@@ -101,7 +105,7 @@ export const Hero: React.FC<HeroProps> = ({ onHireMe, onExplorePortfolio }) => {
             </div>
 
             {/* Social links */}
-            <div className="flex items-center gap-2.5">
+            <div className={`flex items-center gap-2.5 reveal delay-600${inView ? ' is-visible' : ''}`}>
               <span className="text-xs font-medium text-[#A3A3A3] mr-1">Find me on</span>
               <a
                 href={PERSONAL_INFO.socials.linkedin}

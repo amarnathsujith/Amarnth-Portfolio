@@ -200,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
     client: "UCEK Placement Cell Initiative",
     category: "Web & AI",
     year: "2025 - 2026",
-    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80",
+    image: "./assets/impulse-thumbnail.jpg",
     description: "Built a placement-preparation platform for UCEK students with AI-powered mentoring, learning roadmaps, assessments, and performance tracking.",
     impactMetric: "AI-Powered Mentoring & Practice",
     tags: ["Next.js", "Supabase", "Generative AI", "React"],

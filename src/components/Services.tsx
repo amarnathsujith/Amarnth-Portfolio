@@ -1,18 +1,19 @@
 import React, { useState } from 'react';
-import { 
-  ChevronDown, 
-  Layers, 
-  Layout, 
-  Smartphone, 
-  GitBranch, 
-  Palette, 
-  Check, 
+import {
+  ChevronDown,
+  Layers,
+  Layout,
+  Smartphone,
+  GitBranch,
+  Palette,
+  Check,
   ArrowRight,
   Clock,
   Sparkles
 } from 'lucide-react';
 import { SERVICES } from '../data/portfolioData';
 import { ServiceItem } from '../types';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface ServicesProps {
   onSelectService: (serviceName: string) => void;
@@ -21,6 +22,7 @@ interface ServicesProps {
 export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   // Default first service open
   const [openServiceId, setOpenServiceId] = useState<string>('ui-ux');
+  const { ref: sectionRef, inView } = useScrollReveal({ threshold: 0.06 });
 
   const getServiceIcon = (id: string) => {
     switch (id) {
@@ -44,8 +46,9 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
   };
 
   return (
-    <section 
-      id="services" 
+    <section
+      ref={sectionRef as React.RefObject<HTMLElement>}
+      id="services"
       className="py-20 md:py-28 bg-[#1A1A1A] text-white relative overflow-hidden"
     >
       {/* Background accents */}
@@ -61,7 +64,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className={`flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal${inView ? ' is-visible' : ''}`}>
           <div className="max-w-2xl">
             <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FFB800] text-xs font-semibold uppercase tracking-wider mb-4">
               <span>Services & Expertise</span>
@@ -77,13 +80,14 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
 
         {/* Interactive Accordion List */}
         <div className="divide-y divide-white/10 border-y border-white/10">
-          {SERVICES.map((service: ServiceItem) => {
+          {SERVICES.map((service: ServiceItem, index: number) => {
             const isOpen = openServiceId === service.id;
             return (
-              <div 
+              <div
                 key={service.id}
                 id={`service-item-${service.id}`}
-                className={`transition-colors duration-300 ${
+                style={{ transitionDelay: inView ? `${index * 0.1}s` : '0s' }}
+                className={`transition-colors duration-300 reveal${inView ? ' is-visible' : ''} ${
                   isOpen ? 'bg-white/5' : 'hover:bg-white/[0.02]'
                 }`}
               >

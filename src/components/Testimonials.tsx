@@ -1,10 +1,12 @@
 import React from 'react';
 import { Star, Quote, Sparkles, CheckCircle2 } from 'lucide-react';
 import { TESTIMONIALS, PERSONAL_INFO } from '../data/portfolioData';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export const Testimonials: React.FC = () => {
+  const { ref: sectionRef, inView } = useScrollReveal({ threshold: 0.08 });
   return (
-    <section id="testimonials" className="py-20 md:py-28 bg-[#1A1A1A] text-white relative overflow-hidden">
+    <section ref={sectionRef as React.RefObject<HTMLElement>} id="testimonials" className="py-20 md:py-28 bg-[#1A1A1A] text-white relative overflow-hidden">
       {/* Background Ambience */}
       <div 
         className="absolute bottom-0 right-10 w-96 h-96 bg-[#FFB800]/5 rounded-full blur-3xl pointer-events-none" 
@@ -14,7 +16,7 @@ export const Testimonials: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+        <div className={`flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal-left${inView ? ' is-visible' : ''}`}>
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[#FFB800] text-xs font-semibold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
@@ -45,11 +47,12 @@ export const Testimonials: React.FC = () => {
 
         {/* Testimonials Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {TESTIMONIALS.map((testimonial) => (
+          {TESTIMONIALS.map((testimonial, index) => (
             <div
               key={testimonial.id}
               id={`testimonial-${testimonial.id}`}
-              className="bg-white/[0.03] hover:bg-white/[0.05] p-7 sm:p-8 rounded-3xl border border-white/10 transition-all duration-300 flex flex-col justify-between"
+              style={{ transitionDelay: inView ? `${index * 0.12}s` : '0s' }}
+              className={`bg-white/[0.03] hover:bg-white/[0.05] p-7 sm:p-8 rounded-3xl border border-white/10 transition-all duration-300 flex flex-col justify-between reveal${inView ? ' is-visible' : ''}`}
             >
               <div>
                 {/* Rating stars & Quote icon */}

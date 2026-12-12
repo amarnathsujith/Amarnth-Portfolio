@@ -27,3 +27,57 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #FFB800;
 }
+
+/* ─── Scroll Reveal Animations ────────────────────────────────────────────── */
+
+/* Base hidden state — set on elements before they enter the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Visible state — toggled by JS once element is in viewport */
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slide-in from left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-left.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Slide-in from right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.reveal-right.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Staggered delay helpers */
+.delay-100  { transition-delay: 0.10s; }
+.delay-150  { transition-delay: 0.15s; }
+.delay-200  { transition-delay: 0.20s; }
+.delay-300  { transition-delay: 0.30s; }
+.delay-400  { transition-delay: 0.40s; }
+.delay-500  { transition-delay: 0.50s; }
+.delay-600  { transition-delay: 0.60s; }
+.delay-700  { transition-delay: 0.70s; }
+.delay-800  { transition-delay: 0.80s; }

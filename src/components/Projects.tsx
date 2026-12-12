@@ -3,6 +3,7 @@ import { ArrowUpRight, Eye, ExternalLink, Github } from 'lucide-react';
 import { PROJECTS } from '../data/portfolioData';
 import { ProjectItem } from '../types';
 import { CaseStudyModal } from './CaseStudyModal';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 interface ProjectsProps {
   onContact: () => void;
@@ -11,6 +12,7 @@ interface ProjectsProps {
 export const Projects: React.FC<ProjectsProps> = ({ onContact }) => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const { ref: sectionRef, inView } = useScrollReveal({ threshold: 0.08 });
 
   const categories = ['All', 'Web & AI', 'Data Science & ML', 'Predictive Analytics', 'Full Stack'];
 
@@ -19,11 +21,11 @@ export const Projects: React.FC<ProjectsProps> = ({ onContact }) => {
     : PROJECTS.filter(p => p.category === activeCategory);
 
   return (
-    <section id="projects" className="py-20 md:py-28 bg-[#FBF9F5]">
+    <section ref={sectionRef as React.RefObject<HTMLElement>} id="projects" className="py-20 md:py-28 bg-[#FBF9F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div className={`flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6 reveal-left${inView ? ' is-visible' : ''}` }>
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#B27B00] mb-3">Selected Work</p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A] tracking-tight leading-tight">
@@ -36,7 +38,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onContact }) => {
         </div>
 
         {/* Filter tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-10 scrollbar-none">
+        <div className={`flex items-center gap-2 overflow-x-auto pb-3 mb-10 scrollbar-none reveal-right delay-150${inView ? ' is-visible' : ''}`}>
           {categories.map((cat) => (
             <button
               key={cat}
@@ -55,12 +57,13 @@ export const Projects: React.FC<ProjectsProps> = ({ onContact }) => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredProjects.map((project) => (
+          {filteredProjects.map((project, index) => (
             <div
               key={project.id}
               id={`project-card-${project.id}`}
               onClick={() => setSelectedProject(project)}
-              className="group bg-white rounded-xl border border-[#EAE6DF] overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer"
+              style={{ transitionDelay: inView ? `${index * 0.12}s` : '0s' }}
+              className={`group bg-white rounded-xl border border-[#EAE6DF] overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer reveal${inView ? ' is-visible' : ''}`}
             >
               {/* Image — no floating badges, clean */}
               <div className="relative aspect-[16/10] overflow-hidden bg-[#F4F1EB]">

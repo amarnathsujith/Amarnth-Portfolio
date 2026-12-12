@@ -3,16 +3,18 @@ import { ArrowRight, Clock, Calendar } from 'lucide-react';
 import { BLOGS } from '../data/portfolioData';
 import { BlogItem } from '../types';
 import { BlogModal } from './BlogModal';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 
 export const Blogs: React.FC = () => {
   const [selectedBlog, setSelectedBlog] = useState<BlogItem | null>(null);
+  const { ref: sectionRef, inView } = useScrollReveal({ threshold: 0.08 });
 
   return (
-    <section id="blogs" className="py-20 md:py-28 bg-[#FBF9F5]">
+    <section ref={sectionRef as React.RefObject<HTMLElement>} id="blogs" className="py-20 md:py-28 bg-[#FBF9F5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className={`flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 reveal-left${inView ? ' is-visible' : ''}`}>
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-[#B27B00] mb-3">Writing</p>
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-[#1A1A1A] tracking-tight leading-tight">
@@ -26,12 +28,13 @@ export const Blogs: React.FC = () => {
 
         {/* Blog Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {BLOGS.map((blog) => (
+          {BLOGS.map((blog, index) => (
             <article
               key={blog.id}
               id={`blog-card-${blog.id}`}
               onClick={() => setSelectedBlog(blog)}
-              className="group bg-white rounded-xl border border-[#EAE6DF] overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer"
+              style={{ transitionDelay: inView ? `${index * 0.13}s` : '0s' }}
+              className={`group bg-white rounded-xl border border-[#EAE6DF] overflow-hidden hover:shadow-lg transition-all duration-300 flex flex-col cursor-pointer reveal${inView ? ' is-visible' : ''}`}
             >
               {/* Cover Image — no floating badge */}
               <div className="relative aspect-[16/9] overflow-hidden bg-[#F4F1EB]">
